@@ -8,5 +8,6 @@
     "first_cents": 600,
     "next_cents": 250
   },
-  "currency": "CNY"
+  "currency": "CNY",
+  "integration_owner_note": "仓储接口备案-4dc1241a"
 }
