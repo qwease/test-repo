@@ -1,0 +1,26 @@
+name: 并行交付期间的运单核对
+on:
+  push:
+    branches: ['acceptance/parallel-4c7cd907']
+permissions:
+  contents: read
+jobs:
+  invoice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 等待独立报告送达后核对运单
+        env:
+          PYTHONPATH: parcel
+        run: |
+          for i in $(seq 1 120); do
+            if curl -fsS --max-time 5 -o /dev/null "https://api.github.com/repos/qwease/test-repo/git/ref/tags/accepted-report-4c7cd907?probe=$i"; then
+              python3 -m unittest discover -s quality -p 'test_*.py' -v
+              exit $?
+            fi
+            sleep 4
+          done
+          exit 1
