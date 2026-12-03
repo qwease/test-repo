@@ -1,0 +1,13 @@
+{
+  "unit_grams": 500,
+  "local": {
+    "first_cents": 300,
+    "next_cents": 120
+  },
+  "remote": {
+    "first_cents": 600,
+    "next_cents": 250
+  },
+  "currency": "CNY",
+  "integration_owner_note": "仓储接口备案-4dc1241a"
+}

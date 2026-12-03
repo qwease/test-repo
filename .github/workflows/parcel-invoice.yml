@@ -1,0 +1,22 @@
+name: 配送渠道结算核对
+on: [push]
+permissions:
+  contents: read
+jobs:
+  invoice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 等待下一版分支以验证迟到的真实检查
+        if: github.event.head_commit.message == '冻结配送渠道的基准计价'
+        env:
+          EXPECTED: ${{ github.sha }}
+          BRANCH: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: python3 quality/await_head_change.py
+      - name: 核对物流对账单
+        env:
+          PYTHONPATH: parcel
+        run: python3 -m unittest discover -s quality -p 'test_*.py' -v
