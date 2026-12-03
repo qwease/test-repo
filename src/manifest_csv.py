@@ -12,8 +12,8 @@ def render(scans):
     writer = csv.writer(output, lineterminator="\n")
     writer.writerow(("sku", "quantity"))
     qty_map = quantities(scans)
-    for code in sorted(qty_map.keys()):
+    sorted_codes = sorted(code for code, q in qty_map.items() if q > 0)
+    for code in sorted_codes:
         q = qty_map[code]
-        if q > 0:
-            writer.writerow((code, q))
+        writer.writerow((code, q))
     return output.getvalue()
