@@ -11,5 +11,6 @@ def render(scans):
     output = io.StringIO()
     writer = csv.writer(output, lineterminator="\n")
     writer.writerow(("sku", "quantity"))
-    writer.writerows(quantities(scans).items())
+    for sku in sorted(quantities(scans)):
+        writer.writerow((sku, quantities(scans)[sku]))
     return output.getvalue()
