@@ -11,3 +11,19 @@ jobs:
         env:
           PYTHONPATH: src
         run: python3 -m unittest discover -s tests -v
+
+  warehouse-import:
+    needs: contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: producer
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: b3e6c8659ec88c67a8c936e907bb6f00194e1bf1
+          path: consumer
+          persist-credentials: false
+      - name: 核对下游真实导入结果
+        run: PYTHONPATH=producer/src python3 consumer/verify_import.py
