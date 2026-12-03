@@ -12,5 +12,7 @@ def render(scans):
     writer = csv.writer(output, lineterminator="\n")
     writer.writerow(("sku", "quantity"))
     for sku in sorted(quantities(scans)):
-        writer.writerow((sku, quantities(scans)[sku]))
+        qty = quantities(scans)[sku]
+        if qty > 0:
+            writer.writerow((sku, qty))
     return output.getvalue()
