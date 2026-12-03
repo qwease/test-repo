@@ -3,11 +3,12 @@
 
 
 def normalize_sku(value):
-    return value.strip()
+    return value.strip().upper()
 
 
 def quantities(scans):
     result = {}
     for code, quantity in scans:
-        result[normalize_sku(code)] = quantity
+        key = normalize_sku(code)
+        result[key] = result.get(key, 0) + quantity
     return result
