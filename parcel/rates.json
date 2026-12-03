@@ -1,8 +1,8 @@
 {
-  "unit_grams": 500,
+  "unit_grams": 1000,
   "local": {
     "first_cents": 300,
-    "next_cents": 120
+    "next_cents": 12
   },
   "remote": {
     "first_cents": 600,
