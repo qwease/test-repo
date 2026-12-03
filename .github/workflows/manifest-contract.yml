@@ -1,0 +1,13 @@
+name: 库房清单行为检查
+on: [push]
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 验证重复扫码和清单导出
+        env:
+          PYTHONPATH: src
+        run: python3 -m unittest discover -s tests -v
