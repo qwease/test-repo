@@ -3,8 +3,14 @@
 
 import csv
 import io
+import sys
+import os
 
-from stock_manifest import quantities
+# 支持从项目根目录（src 作为包）和 src 目录本身两种入口
+try:
+    from stock_manifest import quantities
+except ImportError:
+    from src.stock_manifest import quantities
 
 
 def render(scans):
