@@ -10,5 +10,5 @@ def quote(zone, grams, table=None):
         raise ValueError("重量需为正数")
     rules = table if table is not None else json.loads(Path(__file__).with_name("rates.json").read_text())
     tariff = rules[zone]
-    additional = grams // rules["unit_grams"]
+    additional = (grams - 1) // rules["unit_grams"]
     return tariff["first_cents"] + additional * tariff["next_cents"]
